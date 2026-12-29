@@ -1,221 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="night">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Planning ménage — Gîte</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planning ménage · Gîte</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg:#f5f4f1;--surface:#ffffff;--surface2:#edecea;--border:#e2dfdb;--border2:#c8c4be;
-  --text:#1a1917;--text2:#7a746d;--text3:#b4afa8;
-  --green:#3d6648;--green-bg:#f2f8f4;--green-border:#bdd1c5;
-  --blue:#3a5f8c;--blue-bg:#f2f6fb;--blue-border:#bacfe6;
-  --red:#884040;--red-bg:#fbf4f4;--red-border:#ddbdbd;
-  --amber:#75602c;--amber-bg:#faf7ee;--amber-border:#d9c99a;
-  --purple:#5c4e8a;--purple-bg:#f5f3fb;--purple-border:#c5b8e3;
-  --accent:#74482a;--radius:9px;--radius-sm:5px;
-  --shadow:0 1px 3px rgba(0,0,0,.05);
-  --t:.2s ease;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.55}
-.wrap{max-width:660px;margin:0 auto;padding:1.75rem 1.25rem 5rem}
-
-/* LOGIN */
-.login-screen{max-width:320px;margin:5rem auto;text-align:center}
-.login-logo{width:40px;height:40px;background:var(--text);border-radius:10px;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;opacity:.88}
-.login-logo svg,.topbar-icon svg{color:#fff}
-.login-title{font-family:'DM Serif Display',serif;font-size:1.75rem;font-weight:400;margin-bottom:.375rem;letter-spacing:.01em}
-.login-sub{font-size:.875rem;color:var(--text3);margin-bottom:2.25rem}
-.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.75rem 1rem 1.5rem;cursor:pointer;transition:border-color var(--t),box-shadow var(--t);text-align:center}
-.profile-card:hover{border-color:var(--border2);box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.p-avatar{width:44px;height:44px;border-radius:50%;margin:0 auto 11px;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:600;font-family:'DM Mono',monospace}
-.av-o{background:#f3ede0;color:#75602c}.av-c{background:#e4f0e7;color:#3d6648}
-.p-name{font-size:.9375rem;font-weight:600;letter-spacing:-.01em}.p-role{font-size:.75rem;color:var(--text3);margin-top:3px}
-
-/* PASSWORD */
-.pwd-screen{max-width:280px;margin:5rem auto}
-.pwd-back{font-size:.8125rem;color:var(--text3);margin-bottom:1.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:color var(--t)}
-.pwd-back:hover{color:var(--text2)}
-.pwd-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.75rem}
-.pwd-title{font-family:'DM Serif Display',serif;font-size:1.375rem;font-weight:400;margin-bottom:.25rem;letter-spacing:.01em}
-.pwd-sub{font-size:.8125rem;color:var(--text3);margin-bottom:1.375rem}
-.pwd-input{width:100%;padding:10px 12px;font-size:.9375rem;font-family:'DM Mono',monospace;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);text-align:center;letter-spacing:.2em;margin-bottom:10px;transition:border-color var(--t)}
-.pwd-input:focus{outline:none;border-color:var(--border2)}
-.pwd-btn{width:100%;padding:9px;font-size:.875rem;font-weight:500;font-family:'Inter',sans-serif;border:1px solid var(--green-border);border-radius:var(--radius-sm);background:var(--green-bg);color:var(--green);cursor:pointer;transition:background var(--t)}
-.pwd-btn:hover{background:#dceee2}
-.pwd-err{font-size:.8125rem;color:var(--red);margin-top:8px;display:none;text-align:center}
-.pwd-err.show{display:block}
-
-/* TOPBAR */
-.topbar{display:flex;align-items:center;gap:10px;margin-bottom:2rem;padding-bottom:1.125rem;border-bottom:1px solid var(--border)}
-.topbar-icon{width:28px;height:28px;background:var(--text);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:.85}
-.topbar-title{font-family:'DM Serif Display',serif;font-size:1.25rem;font-weight:400;flex:1;letter-spacing:.01em}
-.switch-btn{font-size:.75rem;padding:4px 11px;border:1px solid var(--border);border-radius:20px;background:transparent;cursor:pointer;color:var(--text3);font-family:'Inter',sans-serif;transition:background var(--t),color var(--t),border-color var(--t)}
-.switch-btn:hover{background:var(--surface2);color:var(--text2);border-color:var(--border2)}
-
-/* ICAL BAR */
-.ical-bar{display:flex;align-items:center;gap:9px;margin-bottom:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 13px}
-.ical-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
-.ical-dot-ok{background:#5a9e6f}
-.ical-dot-wait{background:#c4954a;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.ical-lbl{font-size:.6875rem;color:var(--text3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'DM Mono',monospace}
-.ical-status{font-size:.6875rem;font-weight:600;white-space:nowrap}
-.ical-ok{color:var(--green)}.ical-loading{color:var(--amber)}.ical-demo{color:var(--text3)}
-
-/* STATS */
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:1.75rem}
-@media(min-width:480px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.125rem}
-.stat-label{font-size:.625rem;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.07em;font-weight:500}
-.stat-value{font-size:1.625rem;font-weight:600;letter-spacing:-.04em;color:var(--text)}
-.stat-value.alert{color:var(--accent)}
-
-/* ALERT BANNER */
-.alert-banner{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--radius);padding:11px 14px;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
-.alert-banner-text{flex:1;font-size:.8125rem;color:var(--red);font-weight:500}
-
-/* SECTION */
-.sec-div{font-size:.625rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:2rem 0 .875rem;display:flex;align-items:center;gap:8px}
-.sec-div::after{content:'';flex:1;height:1px;background:var(--border)}
-.sec-count{background:var(--surface2);color:var(--text3);padding:1px 6px;border-radius:8px;font-size:.5625rem;font-weight:600}
-.empty{color:var(--text3);font-size:.875rem;padding:.625rem 0;font-style:normal}
-
-/* CARD */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.125rem 1.25rem;margin-bottom:7px;transition:border-color var(--t)}
-.card.has-alert{border-color:var(--red-border)}
-.card-top{display:flex;align-items:flex-start;gap:11px}
-.card-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:7px}
-.d-none{background:var(--border2)}.d-me{background:#5a9e6f}.d-cp{background:#5a7faa}.d-ok{background:#5a9e6f}.d-ko{background:#b56060}
-.card-info{flex:1;min-width:0}
-.card-title{font-family:'DM Serif Display',serif;font-size:1.125rem;font-weight:400;letter-spacing:.01em;line-height:1.35}
-.card-sub{font-size:.8125rem;color:var(--text3);margin-top:2px}
-.card-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;max-width:145px}
-
-/* BADGES */
-.badge{font-size:.5625rem;padding:2px 7px;border-radius:20px;font-weight:600;white-space:nowrap;display:inline-block;letter-spacing:.04em;text-transform:uppercase}
-.b-none{background:#f3ede0;color:#75602c}
-.b-me{background:#e4f0e7;color:#2e5239}
-.b-cp{background:#e3ecf7;color:#2a4a73}
-.b-ok{background:#e4f0e7;color:#2e5239}
-.b-ko{background:#f5e8e8;color:#6b2e2e}
-.b-modified{background:#f3ede0;color:#75602c}
-
-/* BUTTONS */
-.card-actions{display:flex;gap:6px;margin-top:1rem;flex-wrap:wrap}
-.btn{padding:6px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;cursor:pointer;font-size:.8125rem;font-weight:500;color:var(--text2);font-family:'Inter',sans-serif;transition:background var(--t),color var(--t),border-color var(--t);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.btn:hover{background:var(--surface2);color:var(--text);border-color:var(--border2)}
-.btn-green{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}.btn-green:hover{background:#d6ead9}
-.btn-blue{background:var(--blue-bg);border-color:var(--blue-border);color:var(--blue)}.btn-blue:hover{background:#d6e6f5}
-.btn-red{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}.btn-red:hover{background:#f0d8d8}
-.btn-amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--amber)}.btn-amber:hover{background:#ece3cc}
-.btn-purple{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple)}.btn-purple:hover{background:#e4dcf5}
-.toggle-detail{font-size:.75rem;color:var(--text3);background:none;border:none;cursor:pointer;padding:3px 0;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:4px;transition:color var(--t)}
-.toggle-detail:hover{color:var(--text2)}
-
-/* TASK PANEL */
-.tpanel{display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
-.tpanel.open{display:block}
-.tg{margin-bottom:1.125rem}.tg:last-child{margin-bottom:0}
-.tg-label{font-size:.5625rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
-.t-fixed{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:.8125rem;color:var(--text3);background:var(--bg);border-radius:var(--radius-sm);margin-bottom:2px}
-.lock-icon{font-size:.625rem;opacity:.35}
-.t-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;background:var(--surface);margin-bottom:2px;transition:background var(--t),border-color var(--t)}
-.t-item.chk{background:var(--green-bg);border-color:var(--green-border)}
-.t-item input[type=checkbox]{cursor:pointer;flex-shrink:0;accent-color:var(--green)}
-.t-label{font-size:.8125rem;line-height:1.4;color:var(--text2)}
-.t-item.chk .t-label{color:var(--green)}
-.r-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;background:var(--surface);margin-bottom:2px;transition:background var(--t),border-color var(--t)}
-.r-item.sel{background:var(--blue-bg);border-color:var(--blue-border)}
-.r-item.sel .t-label{color:var(--blue)}
-.r-item input{cursor:pointer;flex-shrink:0;accent-color:var(--blue)}
-.field-note{width:100%;padding:9px 11px;font-size:.8125rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;resize:vertical;min-height:60px;margin-top:.875rem;transition:border-color var(--t)}
-.field-note:focus{outline:none;border-color:var(--border2)}
-.field-note::placeholder{color:var(--text3)}
-
-/* DATE EDIT */
-.date-section{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.875rem;margin-bottom:1.125rem}
-.date-edit-row{display:flex;align-items:center;gap:8px;margin-bottom:.5rem;flex-wrap:wrap}
-.date-edit-label{font-size:.75rem;color:var(--text2);font-weight:500;min-width:110px}
-.date-edit-input{padding:6px 9px;font-size:.8125rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:'DM Mono',monospace;transition:border-color var(--t);width:160px}
-.date-edit-input:focus{outline:none;border-color:var(--border2)}
-.date-hint{font-size:.6875rem;color:var(--text3);margin-top:.375rem}
-.date-actions{display:flex;gap:7px;margin-top:.75rem}
-
-/* SMS */
-.sms-box{margin-top:1rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
-.sms-header{font-size:.625rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.625rem}
-.sms-body{font-size:.75rem;line-height:1.8;white-space:pre-wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:'DM Mono',monospace;color:var(--text2)}
-.sms-footer{margin-top:.75rem;display:flex;align-items:center;gap:8px}
-.copy-hint{font-size:.75rem;color:var(--text3);flex:1}
-
-/* COMMENTS */
-.comment-box{margin-top:.875rem;padding:9px 12px;background:var(--blue-bg);border-radius:var(--radius-sm);border-left:2px solid var(--blue-border)}
-.comment-author{font-size:.5625rem;font-weight:600;color:var(--blue);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
-.comment-text{font-size:.8125rem;color:var(--text2)}
-.note-owner{margin-top:.5rem;padding:8px 10px;background:var(--amber-bg);border-radius:var(--radius-sm);font-size:.8125rem;color:var(--amber);border-left:2px solid var(--amber-border)}
-
-/* CARINE */
-.c-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:7px}
-.c-title{font-family:'DM Serif Display',serif;font-size:1.125rem;font-weight:400;letter-spacing:.01em;margin-bottom:3px;line-height:1.35}
-.c-sub{font-size:.8125rem;color:var(--text3);margin-bottom:.75rem}
-.c-window{font-size:.75rem;color:var(--text2);margin-bottom:1rem;padding:7px 10px;background:var(--bg);border-radius:var(--radius-sm);display:flex;align-items:center;gap:6px;border:1px solid var(--border)}
-.c-tasks{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:.875rem}
-.c-task{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:.8125rem;border-bottom:1px solid var(--border);color:var(--text2)}
-.c-task:last-child{border-bottom:none}
-.task-dot{width:4px;height:4px;border-radius:50%;background:var(--text3);flex-shrink:0}
-.c-comment-area{width:100%;padding:9px 11px;font-size:.8125rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;resize:vertical;min-height:56px;margin-bottom:.75rem;transition:border-color var(--t)}
-.c-comment-area:focus{outline:none;border-color:var(--border2)}
-.c-comment-area::placeholder{color:var(--text3)}
-.c-btns{display:flex;gap:8px}
-.c-btns .btn{flex:1;justify-content:center;padding:9px;font-size:.875rem;font-weight:500}
-.ok-tag{display:inline-flex;align-items:center;gap:5px;font-size:.6875rem;padding:3px 10px;border-radius:20px;background:var(--green-bg);color:var(--green);font-weight:600}
-
-/* MODAL */
-.modal-overlay{position:fixed;inset:0;background:rgba(10,9,8,.3);z-index:100;display:flex;align-items:flex-end;justify-content:center}
-@media(min-width:500px){.modal-overlay{align-items:center}}
-.modal{background:var(--surface);border-radius:14px 14px 0 0;padding:1.75rem 1.5rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto}
-@media(min-width:500px){.modal{border-radius:12px}}
-.modal-title{font-family:'DM Serif Display',serif;font-size:1.375rem;font-weight:400;letter-spacing:.01em;margin-bottom:.25rem}
-.modal-sub{font-size:.8125rem;color:var(--text3);margin-bottom:1.375rem}
-.field-group{margin-bottom:1rem}
-.field-label{font-size:.6875rem;font-weight:600;color:var(--text3);margin-bottom:.375rem;display:block;text-transform:uppercase;letter-spacing:.05em}
-.field-input{width:100%;padding:9px 11px;font-size:.875rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;transition:border-color var(--t)}
-.field-input:focus{outline:none;border-color:var(--border2)}
-.field-input.error{border-color:var(--red-border);background:var(--red-bg)}
-.field-date{font-family:'DM Mono',monospace}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.conflict-warn{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:.875rem;font-size:.8125rem;color:var(--red)}
-.conflict-warn strong{display:block;margin-bottom:4px}
-.modal-actions{display:flex;gap:8px;margin-top:1.375rem}
-.modal-actions .btn{flex:1;justify-content:center;padding:10px;font-weight:500}
-
-/* FAB */
-.fab{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--text);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:.875rem;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 2px 12px rgba(0,0,0,.18);transition:box-shadow var(--t),opacity var(--t);z-index:50;opacity:.92}
-.fab:hover{box-shadow:0 4px 18px rgba(0,0,0,.24);opacity:1}
-
-/* SYNC INDICATOR */
-.sync-dot{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block;margin-left:6px;vertical-align:middle;opacity:.7}
-.sync-dot.saving{background:var(--amber);animation:pulse 1.2s infinite}
-.sync-dot.error{background:var(--red)}
-.card.is-deleted{opacity:.55;background:var(--bg)}
-.diff-box{margin-top:1rem;padding:.875rem;background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--radius-sm)}
-.diff-title{font-size:.5625rem;font-weight:600;color:var(--amber);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.625rem;opacity:.85}
-.diff-row{display:flex;align-items:center;gap:8px;font-size:.8125rem;margin-bottom:4px}
-.diff-label{flex:1;color:var(--text2)}
-.diff-old{color:var(--red);text-decoration:line-through;font-family:'DM Mono',monospace;font-size:.75rem}
-.diff-arrow{color:var(--text3)}
-.diff-new{color:var(--green);font-family:'DM Mono',monospace;font-size:.75rem;font-weight:600}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<div class="wrap"><div id="app"></div></div>
+<body class="bg-base-200 text-base-content font-sans min-h-screen">
+<div id="app"></div>
 <div id="modal-root"></div>
 <script>
 // ═══════════════════════════════════════════════════════
@@ -225,9 +20,24 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 const SUPABASE_URL  = 'https://crubkjxhwkuugmcvxzbz.supabase.co';
 const SUPABASE_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNydWJranhod2t1dWdtY3Z4emJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5NjYwNTAsImV4cCI6MjA5MjU0MjA1MH0.CEUoX5Z2qb_9oRCnvfAEIOZfy3E-eknKzc_dRiXXUoo';
 
+// Connexion via Supabase Auth. Ce fichier est public : il ne contient AUCUN
+// identifiant ni mot de passe. Chacun saisit son e-mail ou son numéro de
+// téléphone une fois par appareil. Un numéro est converti en adresse technique
+// « <numéro>@telephone.invalid » (.invalid = domaine réservé, jamais réel) :
+// c'est sous cette forme que le compte est créé dans Supabase.
+// Les droits (et le rôle) sont dans la table menage_members (voir supabase/securite.sql).
+const PHONE_LOGIN_DOMAIN = 'telephone.invalid';
+function loginToEmail(id){
+  id=String(id||'').trim();
+  if(id.includes('@'))return id.toLowerCase();
+  let d=id.replace(/\D/g,'');
+  if(d.startsWith('0033'))d=d.slice(2);
+  if(d.startsWith('33')&&d.length===11)d='0'+d.slice(2);   // +33 6… → 06…
+  return d?`${d}@${PHONE_LOGIN_DOMAIN}`:'';
+}
+
 const FIXED    = ['Salon','Chambre rez-de-chaussée','Cuisine','Salle de bain(s)','WC'];
 const DEFS     = {draps_retrait:true,draps_pose:true,etage:'complet',escalier:false,sas:false};
-const OWNER_PWD = 'gite2025';
 
 // ── état ──
 let user=null, icalRes=[], adhocRes=[];
@@ -236,26 +46,80 @@ let icalUrl='';
 let icDone=false, icMode='loading';
 let syncState='ok'; // ok | saving | error
 
-// ── Supabase helpers ──
-async function sbGet(){
-  const r=await fetch(`${SUPABASE_URL}/rest/v1/menage_state?id=eq.singleton&select=data`,{
-    headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}
+// ── authentification (API Supabase Auth, sans dépendance) ──
+const AUTH_KEY='menage_auth';
+let session=null;          // {access_token, refresh_token, expires_at}
+let refreshing=null;       // promesse partagée : un seul refresh à la fois (les refresh tokens sont à usage unique)
+class AuthError extends Error{}
+
+async function authRequest(grant,body){
+  const r=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`,{
+    method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)
   });
-  if(!r.ok)throw new Error('GET failed');
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new AuthError(d.error_description||d.msg||d.error||'auth');
+  return d;
+}
+function storeSession(d){
+  session={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+d.expires_in*1000,role:session?.role||null};
+  try{localStorage.setItem(AUTH_KEY,JSON.stringify(session));}catch(_){}
+}
+function roleFromSession(){return session?.role==='owner'||session?.role==='carine'?session.role:null;}
+function userIdFromToken(t){
+  try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||null;}catch(_){return null;}
+}
+async function signIn(identifier,password){
+  const email=loginToEmail(identifier);
+  if(!email)throw new AuthError('identifiant vide');
+  session=null;
+  storeSession(await authRequest('password',{email,password}));
+  // Rôle lu côté serveur (table menage_members, protégée par RLS)
+  const uid=userIdFromToken(session.access_token);
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/menage_members?select=role&user_id=eq.${encodeURIComponent(uid)}`,
+    {headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${session.access_token}`}});
+  const rows=r.ok?await r.json():[];
+  if(!rows.length){await signOut();throw new AuthError('non membre');}
+  session.role=rows[0].role;
+  try{localStorage.setItem(AUTH_KEY,JSON.stringify(session));}catch(_){}
+}
+async function freshToken(){
+  if(!session)throw new AuthError('no session');
+  if(Date.now()<session.expires_at-60000)return session.access_token;
+  refreshing??=authRequest('refresh_token',{refresh_token:session.refresh_token}).then(storeSession).finally(()=>{refreshing=null;});
+  await refreshing;
+  return session.access_token;
+}
+async function signOut(){
+  const s=session;session=null;
+  try{localStorage.removeItem(AUTH_KEY);}catch(_){}
+  if(s)fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${s.access_token}`}}).catch(()=>{});
+}
+async function onAuthLost(){await signOut();user=null;closeModal?.();render();}
+
+// ── Supabase helpers ──
+async function sbHeaders(extra={}){
+  return{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${await freshToken()}`,...extra};
+}
+async function sbCheck(r){
+  if(r.status===401){await onAuthLost();throw new AuthError('session expirée');}
+  if(!r.ok)throw new Error('HTTP '+r.status);
   const rows=await r.json();
-  return rows[0]?.data||null;
+  // Avec RLS, une requête refusée ne renvoie pas d'erreur mais 0 ligne : on la traite comme un échec
+  if(!rows.length)throw new Error('accès refusé (0 ligne)');
+  return rows;
+}
+async function sbGet(){
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/menage_state?id=eq.singleton&select=data`,{headers:await sbHeaders()});
+  return (await sbCheck(r))[0].data||null;
 }
 
 async function sbSet(data){
-  const r=await fetch(`${SUPABASE_URL}/rest/v1/menage_state?id=eq.singleton`,{
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/menage_state?id=eq.singleton&select=id`,{
     method:'PATCH',
-    headers:{
-      'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,
-      'Content-Type':'application/json','Prefer':'return=minimal'
-    },
+    headers:await sbHeaders({'Content-Type':'application/json','Prefer':'return=representation'}),
     body:JSON.stringify({data,updated_at:new Date().toISOString()})
   });
-  if(!r.ok)throw new Error('PATCH failed');
+  await sbCheck(r);
 }
 
 // ── sérialisation ──
@@ -320,24 +184,26 @@ async function save(){
   },800);
 }
 
+const SYNC_LABEL='Synchroniser';
 async function forceSync(){
-  const btn=document.getElementById('force-sync-btn');
-  if(btn){btn.textContent='⏳ Synchro…';btn.disabled=true;}
+  const btn=document.getElementById('force-sync-btn'),lbl=document.getElementById('sync-label');
+  const setLbl=t=>{if(lbl)lbl.textContent=t;};
+  const reset=()=>{setLbl(SYNC_LABEL);if(btn)btn.disabled=false;};
+  if(btn)btn.disabled=true;
+  setLbl('Synchronisation…');
+  syncState='saving';updateSyncDot();
   const data=serialize();
   try{localStorage.setItem('menage_fallback',JSON.stringify(data));}catch(_){}
   try{
     await sbSet(data);
-    syncState='ok';
-    if(btn){btn.textContent='✓ Synchronisé';btn.style.background='var(--green-bg)';btn.style.borderColor='var(--green-border)';btn.style.color='var(--green)';}
-    setTimeout(()=>{if(btn){btn.textContent='⬆ Sync';btn.style.background='';btn.style.borderColor='';btn.style.color='';btn.disabled=false;}},2000);
+    syncState='ok';setLbl('Synchronisé');
+    setTimeout(reset,2000);
   }catch(e){
-    syncState='error';
-    if(btn){btn.textContent='✗ Erreur';btn.style.background='var(--red-bg)';btn.style.borderColor='var(--red-border)';btn.style.color='var(--red)';}
-    setTimeout(()=>{if(btn){btn.textContent='⬆ Sync';btn.style.background='';btn.style.borderColor='';btn.style.color='';btn.disabled=false;}},2500);
+    syncState='error';setLbl('Échec de la synchro');
+    setTimeout(reset,2500);
   }
   updateSyncDot();
 }
-
 function hasContent(d){
   if(!d)return false;
   return !!(d.icalUrl||(d.adhoc&&d.adhoc.length>0)||(d.assign&&Object.keys(d.assign).length>0));
@@ -376,10 +242,11 @@ async function load(){
 function updateSyncDot(){
   const dot=document.getElementById('sync-dot');
   if(!dot)return;
-  dot.className='sync-dot'+(syncState==='saving'?' saving':syncState==='error'?' error':'');
-  dot.title=syncState==='ok'?'Synchronisé':syncState==='saving'?'Enregistrement…':'Erreur de synchro';
+  dot.className='status '+(syncState==='saving'?'status-warning animate-pulse':syncState==='error'?'status-error':'status-success');
+  const t=syncState==='ok'?'Synchronisé':syncState==='saving'?'Enregistrement en cours':'Erreur de synchronisation';
+  dot.title=t;dot.setAttribute('aria-label',t);
 }
-
+ 
 // ── iCal ──
 function parseICS(t){
   const ev=[];
@@ -511,17 +378,87 @@ async function saveDates(id){
 }
 async function resetDates(id){delete dateOverrides[id];await save();render();}
 
+// ── icônes (tracés Lucide, licence ISC) ──
+const ICONS={
+  home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  note:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  chevronDown:'<path d="m6 9 6 6 6-6"/>',
+  chevronRight:'<path d="m9 18 6-6-6-6"/>',
+  chevronLeft:'<path d="m15 18-6-6 6-6"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  calendar:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  restore:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+};
+function ic(name,size=16,cls=''){
+  return`<svg class="shrink-0 ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+}
+// Logo WhatsApp (Simple Icons, CC0) — rempli, monochrome (couleur du texte du bouton)
+function icWhatsApp(size=16,cls=''){
+  return`<svg class="shrink-0 ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
+}
+
+// ── helpers d'affichage ──
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtDay(d){return d.toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','');}
+function fmtMonth(d){return d.toLocaleDateString('fr-FR',{month:'short'}).replace('.','');}
+function cardTitle(r){
+  const{checkout,nextCheckin}=getEffective(r);
+  return nextCheckin?`Du ${fmtMed(checkout)} au ${fmtMed(nextCheckin)}`:`À partir du ${fmtMed(checkout)}`;
+}
+function cardMeta(r){
+  const{nextCheckin}=getEffective(r);
+  const hours=nextCheckin?`${getCoTime(r.id)} → ${getCiTime(r.id)}`:`dès ${getCoTime(r.id)}`;
+  const src=r.source==='airbnb'?`${r.nights} nuit${r.nights>1?'s':''} · Airbnb`:esc(r.platform||'Mission ponctuelle');
+  return`<span class="tabular">${hours}</span><span aria-hidden="true">·</span><span>${src}</span>`;
+}
+function dateTile(r,muted=false){
+  const{checkout}=getEffective(r);
+  return`<div class="flex flex-col items-center justify-center w-14 h-16 rounded-field border border-base-300 ${muted?'bg-base-200':'bg-base-200/60'} shrink-0 tabular" aria-hidden="true">
+    <span class="text-xs text-muted capitalize leading-none">${fmtDay(checkout)}</span>
+    <span class="text-xl font-semibold leading-tight">${checkout.getDate()}</span>
+    <span class="text-xs text-muted capitalize leading-none">${fmtMonth(checkout)}</span>
+  </div>`;
+}
+function sectionHead(id,label,count,extra=''){
+  return`<div class="flex items-center gap-2 mt-10 mb-3">
+    <h2 id="${id}" class="text-base font-semibold">${label}</h2>
+    ${count!==undefined?`<span class="badge badge-sm badge-ghost tabular">${count}</span>`:''}
+    ${extra}
+  </div>`;
+}
+function emptyMsg(t){return`<p class="text-sm text-muted py-6 text-center border border-dashed border-base-300 rounded-box">${t}</p>`;}
+function callout(kind,icon,title,body){
+  const tone={info:'bg-info/10 text-info',warning:'bg-warning/10 text-warning',error:'bg-error/10 text-error'}[kind];
+  return`<div class="mt-3 flex gap-2.5 rounded-field px-3 py-2.5 ${tone}">
+    ${ic(icon,16,'mt-0.5')}
+    <div class="text-sm min-w-0">${title?`<p class="font-medium">${title}</p>`:''}<p class="${title?'text-base-content':''} break-words">${body}</p></div>
+  </div>`;
+}
+
+// ── copie SMS ──
 function copySms(id){
   const r=allRes().find(x=>x.id===id),text=buildSMS(r);
   navigator.clipboard.writeText(text).catch(()=>{
     const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
   });
-  const b=document.getElementById('cb_'+id);
-  if(b){b.textContent='✓ Copié !';b.className='btn btn-green';setTimeout(()=>{b.textContent='Copier le SMS';b.className='btn';},2500);}
+  const lbl=document.getElementById('cb_lbl_'+id);
+  if(lbl){lbl.textContent='Copié';setTimeout(()=>{lbl.textContent='Copier le message';},2500);}
 }
 
 // ── diff ──
 const TASK_LABELS={draps_retrait:'Retrait des draps sales',draps_pose:'Pose des draps propres',etage:'Étage',escalier:'Escalier',sas:"Sas d'entrée"};
+const ETAGE_LABELS={complet:'Complet',aspir:'Aspirateur',aucun:'Aucun'};
 function isModified(id,r){
   const snap=snapshots[id];if(!snap)return false;
   const cur=tasks[id]||{...DEFS},st=snap.tasks||{...DEFS};
@@ -535,192 +472,246 @@ function isModified(id,r){
   if(getCiTime(id)!==(snap.nextCheckinTime||'16:00'))return true;
   return false;
 }
+function diffRow(label,oldV,newV){
+  return`<tr><th scope="row" class="font-normal text-muted">${label}</th><td><del class="text-error">${oldV}</del></td><td><ins class="no-underline font-medium text-success">${newV}</ins></td></tr>`;
+}
 function buildDiff(id,r){
   const snap=snapshots[id];if(!snap)return'';
   const cur=tasks[id]||{...DEFS},st=snap.tasks||{...DEFS};
+  const yn=v=>v?'Oui':'Non';
   const lines=[];
   ['draps_retrait','draps_pose','escalier','sas'].forEach(k=>{
-    if(cur[k]!==st[k])lines.push(`<div class="diff-row"><span class="diff-label">${TASK_LABELS[k]}</span><span class="diff-old">${st[k]?'✓':'✗'}</span><span class="diff-arrow">→</span><span class="diff-new">${cur[k]?'✓':'✗'}</span></div>`);
+    if(cur[k]!==st[k])lines.push(diffRow(TASK_LABELS[k],yn(st[k]),yn(cur[k])));
   });
-  if(cur.etage!==st.etage)lines.push(`<div class="diff-row"><span class="diff-label">Étage</span><span class="diff-old">${st.etage}</span><span class="diff-arrow">→</span><span class="diff-new">${cur.etage}</span></div>`);
+  if(cur.etage!==st.etage)lines.push(diffRow('Étage',ETAGE_LABELS[st.etage]||st.etage,ETAGE_LABELS[cur.etage]||cur.etage));
   const{checkout,nextCheckin}=getEffective(r);
   if(snap.checkout&&checkout.toISOString().slice(0,10)!==snap.checkout.slice(0,10))
-    lines.push(`<div class="diff-row"><span class="diff-label">Check-out</span><span class="diff-old">${fmtMed(new Date(snap.checkout))}</span><span class="diff-arrow">→</span><span class="diff-new">${fmtMed(checkout)}</span></div>`);
+    lines.push(diffRow('Départ',fmtMed(new Date(snap.checkout)),fmtMed(checkout)));
   const sCoT=snap.checkoutTime||'11:00',curCoT=getCoTime(id);
-  if(curCoT!==sCoT)lines.push(`<div class="diff-row"><span class="diff-label">Heure check-out</span><span class="diff-old">${sCoT}</span><span class="diff-arrow">→</span><span class="diff-new">${curCoT}</span></div>`);
+  if(curCoT!==sCoT)lines.push(diffRow('Heure de départ',sCoT,curCoT));
   const nc=nextCheckin?nextCheckin.toISOString().slice(0,10):null,snc=snap.nextCheckin?snap.nextCheckin.slice(0,10):null;
-  if(nc!==snc)
-    lines.push(`<div class="diff-row"><span class="diff-label">Check-in suivant</span><span class="diff-old">${snc?fmtMed(new Date(snap.nextCheckin)):'—'}</span><span class="diff-arrow">→</span><span class="diff-new">${nextCheckin?fmtMed(nextCheckin):'—'}</span></div>`);
+  if(nc!==snc)lines.push(diffRow('Arrivée suivante',snc?fmtMed(new Date(snap.nextCheckin)):'—',nextCheckin?fmtMed(nextCheckin):'—'));
   const sCiT=snap.nextCheckinTime||'16:00',curCiT=getCiTime(id);
-  if(curCiT!==sCiT)lines.push(`<div class="diff-row"><span class="diff-label">Heure check-in</span><span class="diff-old">${sCiT}</span><span class="diff-arrow">→</span><span class="diff-new">${curCiT}</span></div>`);
+  if(curCiT!==sCiT)lines.push(diffRow("Heure d'arrivée",sCiT,curCiT));
   if(!lines.length)return'';
-  return`<div class="diff-box"><div class="diff-title">Modifications depuis la confirmation de Carine</div>${lines.join('')}</div>`;
+  return`<div class="mt-5 rounded-field border border-warning/30 bg-warning/10 p-3">
+    <p class="flex items-center gap-2 text-sm font-medium text-warning mb-2">${ic('alert',16)}Modifié depuis la confirmation de Carine</p>
+    <table class="table table-sm"><thead><tr><th class="text-muted font-medium">Élément</th><th class="text-muted font-medium">Avant</th><th class="text-muted font-medium">Maintenant</th></tr></thead><tbody class="tabular">${lines.join('')}</tbody></table>
+    <p class="text-xs text-muted mt-2">Pensez à prévenir Carine de ces changements.</p>
+  </div>`;
 }
 
-// ── badges / dots ──
+// ── badges / pastilles ──
 function getBadge(id,r){
   const a=assign[id];
-  if(!a)return '<span class="badge b-none">À assigner</span>';
-  if(a.who==='me')return '<span class="badge b-me">Je m\'en charge</span>';
+  const b=(cls,t)=>`<span class="badge badge-sm badge-soft ${cls} whitespace-nowrap">${t}</span>`;
+  if(!a)return b('badge-warning','À assigner');
+  if(a.who==='me')return b('badge-primary','Moi');
   if(a.who==='carine'){
-    if(a.status==='pending')return '<span class="badge b-cp">Carine — attente</span>';
-    if(a.status==='confirmed'){
-      const mod=r&&isModified(id,r)?'<span class="badge b-modified">Modifiée</span> ':'';
-      return mod+'<span class="badge b-ok">Carine — confirmé ✓</span>';
-    }
-    if(a.status==='declined')return '<span class="badge b-ko">Carine — indispo ✗</span>';
+    if(a.status==='pending')return b('badge-info','En attente de Carine');
+    if(a.status==='confirmed')return (r&&isModified(id,r)?b('badge-warning','Modifiée'):'')+b('badge-success','Confirmée');
+    if(a.status==='declined')return b('badge-error','Refusée par Carine');
   }
   return '';
 }
-function getDot(id){
-  const a=assign[id];
-  if(!a)return 'd-none';
-  if(a.who==='me')return 'd-me';
-  if(a.who==='carine')return a.status==='confirmed'?'d-ok':a.status==='declined'?'d-ko':'d-cp';
-  return 'd-none';
-}
 
-// ── date edit section ──
+// ── fenêtre de ménage (édition) ──
 function dateEditSection(r){
-  const{checkout,nextCheckin}=getEffective(r),hasOv=!!dateOverrides[r.id];
-  return`<div class="date-section">
-    <div class="tg-label" style="margin-bottom:.625rem">Modifier la fenêtre de ménage</div>
-    <div class="date-edit-row">
-      <span class="date-edit-label">Check-out (départ)</span>
-      <input type="date" class="date-edit-input" id="de_co_${r.id}" value="${fmtInput(checkout)}">
-      <input type="time" class="date-edit-input" id="de_co_t_${r.id}" value="${getCoTime(r.id)}" style="width:90px">
+  const{checkout,nextCheckin}=getEffective(r),hasOv=!!dateOverrides[r.id],id=r.id;
+  const row=(label,dId,dVal,tId,tVal)=>`<div class="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-[9rem_1fr_auto] sm:items-center">
+      <label for="${dId}" class="text-sm text-muted col-span-2 sm:col-span-1">${label}</label>
+      <input type="date" class="input input-sm w-full font-mono tabular" id="${dId}" value="${dVal}">
+      <input type="time" class="input input-sm w-28 font-mono tabular" id="${tId}" value="${tVal}" aria-label="Heure — ${label}">
+    </div>`;
+  return`<fieldset class="mb-6">
+    <legend class="text-sm font-semibold mb-3">Fenêtre de ménage</legend>
+    <div class="flex flex-col gap-3">
+      ${row('Départ des voyageurs','de_co_'+id,fmtInput(checkout),'de_co_t_'+id,getCoTime(id))}
+      ${row('Arrivée suivante','de_ci_'+id,nextCheckin?fmtInput(nextCheckin):'','de_ci_t_'+id,getCiTime(id))}
     </div>
-    <div class="date-edit-row">
-      <span class="date-edit-label">Check-in suivant</span>
-      <input type="date" class="date-edit-input" id="de_ci_${r.id}" value="${nextCheckin?fmtInput(nextCheckin):''}">
-      <input type="time" class="date-edit-input" id="de_ci_t_${r.id}" value="${getCiTime(r.id)}" style="width:90px">
+    <p class="text-xs text-muted mt-2">Laissez l'arrivée suivante vide s'il n'y a pas de contrainte de fin.</p>
+    <div class="flex gap-2 mt-3">
+      <button class="btn btn-sm btn-primary" onclick="saveDates('${id}')">Enregistrer les dates</button>
+      ${hasOv?`<button class="btn btn-sm btn-ghost" onclick="resetDates('${id}')">Revenir aux dates Airbnb</button>`:''}
     </div>
-    <div class="date-hint">Laisser le check-in suivant vide = fenêtre sans contrainte de fin</div>
-    <div class="date-actions">
-      <button class="btn btn-blue" onclick="saveDates('${r.id}')">Enregistrer</button>
-      ${hasOv?`<button class="btn" onclick="resetDates('${r.id}')">Réinitialiser</button>`:''}
-    </div>
-  </div>`;
+  </fieldset>`;
 }
 
-// ── task panel ──
+// ── panneau de détail ──
 function taskPanel(r){
-  const s=tasks[r.id]||{...DEFS},a=assign[r.id],cc=ccomments[r.id],isAdhoc=r.source==='adhoc';
-  function chk(k,lbl){const c=s[k];return`<div class="t-item${c?' chk':''}" onclick="togTask('${r.id}','${k}')"><input type="checkbox" ${c?'checked':''} onclick="event.stopPropagation();togTask('${r.id}','${k}')"><span class="t-label">${lbl}</span></div>`;}
-  function rad(v,lbl){const c=s.etage===v;return`<div class="r-item${c?' sel':''}" onclick="setRadio('${r.id}','${v}')"><input type="radio" name="e_${r.id}" ${c?'checked':''} onclick="event.stopPropagation();setRadio('${r.id}','${v}')"><span class="t-label">${lbl}</span></div>`;}
+  const s=tasks[r.id]||{...DEFS},a=assign[r.id],cc=ccomments[r.id],id=r.id;
+  const opt=(type,name,checked,onchange,lbl)=>`<label class="flex items-center gap-3 py-2 cursor-pointer">
+      <input type="${type}" class="${type} ${type}-sm ${type}-primary" ${name?`name="${name}"`:''} ${checked?'checked':''} onchange="${onchange}">
+      <span class="text-sm">${lbl}</span>
+    </label>`;
+  const chk=(k,lbl)=>opt('checkbox','',s[k],`togTask('${id}','${k}')`,lbl);
+  const rad=(v,lbl)=>opt('radio','e_'+id,s.etage===v,`setRadio('${id}','${v}')`,lbl);
+  const group=(legend,body)=>`<fieldset class="py-3 border-t border-base-300 first:border-t-0"><legend class="sr-only">${legend}</legend><p class="text-sm font-semibold mb-1" aria-hidden="true">${legend}</p>${body}</fieldset>`;
   return`
     ${dateEditSection(r)}
-    <div class="tg"><div class="tg-label">Toujours inclus</div>${FIXED.map(t=>`<div class="t-fixed"><span class="lock-icon">🔒</span>${t}</div>`).join('')}</div>
-    <div class="tg"><div class="tg-label">Draps</div>${chk('draps_retrait','Retrait des draps sales')}${chk('draps_pose','Pose des draps propres')}</div>
-    <div class="tg"><div class="tg-label">Étage</div>${rad('complet','Nettoyage complet (aspirateur + serpillère)')}${rad('aspir','Aspirateur uniquement (pas de serpillère)')}${rad('aucun',"Pas d'intervention à l'étage")}</div>
-    <div class="tg"><div class="tg-label">Zones optionnelles</div>${chk('escalier','Escalier')}${chk('sas',"Sas d'entrée")}</div>
-    <textarea class="field-note" id="n_${r.id}" placeholder="Note pour Carine…" onchange="saveNote('${r.id}')">${onotes[r.id]||''}</textarea>
-    ${cc?`<div class="comment-box" style="margin-top:.75rem"><div class="comment-author">Commentaire de Carine</div><div class="comment-text">${cc}</div></div>`:''}
-    ${a?.who==='carine'&&a?.status==='confirmed'?buildDiff(r.id,r):''}
-    ${a?.who==='carine'?`<div class="sms-box"><div class="sms-header">📱 SMS pré-rédigé</div><div class="sms-body">${buildSMS(r)}</div><div class="sms-footer"><span class="copy-hint">Copiez puis envoyez à Carine</span><button class="btn" id="cb_${r.id}" onclick="copySms('${r.id}')">Copier le SMS</button></div></div>`:''}
-    <div style="margin-top:1rem;padding-top:.875rem;border-top:1px solid var(--border)"><button class="btn btn-red" onclick="deleteMission('${r.id}')">Supprimer cette mission</button></div>
+    <div class="text-sm font-semibold mb-2">Prestations</div>
+    <div class="rounded-field border border-base-300 px-4">
+      <div class="py-3">
+        <p class="text-sm font-semibold mb-2">Toujours inclus</p>
+        <ul class="flex flex-wrap gap-1.5">${FIXED.map(t=>`<li class="badge badge-ghost gap-1">${ic('lock',12)}${t}</li>`).join('')}</ul>
+      </div>
+      ${group('Draps',chk('draps_retrait','Retrait des draps sales')+chk('draps_pose','Pose des draps propres'))}
+      ${group('Étage',rad('complet','Nettoyage complet (aspirateur et serpillère)')+rad('aspir','Aspirateur uniquement')+rad('aucun',"Pas d'intervention à l'étage"))}
+      ${group('Zones optionnelles',chk('escalier','Escalier')+chk('sas',"Sas d'entrée"))}
+    </div>
+    <label for="n_${id}" class="block text-sm font-semibold mt-6 mb-2">Note pour Carine</label>
+    <textarea class="textarea w-full text-sm" id="n_${id}" rows="2" placeholder="Ex. : penser à aérer les chambres" onchange="saveNote('${id}')">${esc(onotes[id]||'')}</textarea>
+    ${cc?callout('info','message','Commentaire de Carine',esc(cc)):''}
+    ${a?.who==='carine'&&a?.status==='confirmed'?buildDiff(id,r):''}
+    ${a?.who==='carine'?`<div class="mt-6">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <p class="text-sm font-semibold">Message à envoyer à Carine</p>
+        <button class="btn btn-sm btn-ghost" onclick="copySms('${id}')">${ic('copy',14)}<span id="cb_lbl_${id}" aria-live="polite">Copier le message</span></button>
+      </div>
+      <pre class="text-sm leading-relaxed whitespace-pre-wrap bg-base-200 rounded-field p-3 font-sans text-base-content">${esc(buildSMS(r))}</pre>
+    </div>`:''}
+    <div class="mt-6 pt-4 border-t border-base-300">
+      <button class="btn btn-sm btn-ghost text-error" onclick="deleteMission('${id}')">${ic('trash',14)}Supprimer la mission</button>
+    </div>
   `;
 }
 
-// ── owner card ──
+// ── carte propriétaire ──
 function ownerCard(r,opts={}){
   initTask(r.id);
-  const a=assign[r.id],open=panels[r.id],cc=ccomments[r.id],isAdhoc=r.source==='adhoc';
+  const a=assign[r.id],open=!!panels[r.id],cc=ccomments[r.id],id=r.id;
   const declined=a?.who==='carine'&&a?.status==='declined';
-  const sub=r.source==='airbnb'?`${r.nights} nuit${r.nights>1?'s':''} · Airbnb`:(r.platform||'Mission ponctuelle');
   let actions='';
-  if(!a)actions=`<button class="btn btn-green" onclick="doMe('${r.id}')">Je m'en charge</button><button class="btn btn-blue" onclick="doCarine('${r.id}')">Envoyer à Carine</button>`;
-  if(opts.canSendCarine)actions=`<button class="btn btn-blue" onclick="doCarine('${r.id}')">Passer à Carine</button><button class="btn" onclick="doUnassign('${r.id}')">Remettre à attribuer</button>`;
+  if(!a)actions=`<button class="btn btn-sm btn-primary" onclick="doCarine('${id}')">${icWhatsApp(15)}Envoyer à Carine</button><button class="btn btn-sm btn-outline" onclick="doMe('${id}')">Je m'en charge</button>`;
+  if(opts.canSendCarine)actions=`<button class="btn btn-sm btn-outline" onclick="doCarine('${id}')">${ic('send',14)}Confier à Carine</button><button class="btn btn-sm btn-ghost" onclick="doUnassign('${id}')">Remettre à attribuer</button>`;
   if(opts.canUnassign){
     const isPending=a?.status==='pending';
-    actions=`<button class="btn btn-amber" onclick="doUnassign('${r.id}')">Réassigner à moi</button><button class="btn" onclick="doUnassign('${r.id}')">Remettre à attribuer</button>${isPending?`<button class="btn btn-red" onclick="deleteMission('${r.id}')">Supprimer</button>`:''}`;
+    actions=`<button class="btn btn-sm ${declined?'btn-primary':'btn-outline'}" onclick="doMe('${id}')">Je m'en charge</button><button class="btn btn-sm btn-ghost" onclick="doUnassign('${id}')">Remettre à attribuer</button>${isPending?`<button class="btn btn-sm btn-ghost text-error" onclick="deleteMission('${id}')">${ic('trash',14)}Supprimer</button>`:''}`;
   }
-  return`<div class="card${declined?' has-alert':''}">
-    <div class="card-top">
-      <span class="card-dot ${getDot(r.id)}"></span>
-      <div class="card-info">
-        <div class="card-title">${getMissionTitle(r)}</div>
-        <div class="card-sub">${sub}</div>
+  return`<article class="card bg-base-100 border ${declined?'border-error/50':'border-base-300'} mb-3" aria-labelledby="t_${id}">
+    <div class="card-body p-4 sm:p-5 gap-0">
+      <div class="flex items-start gap-4">
+        ${dateTile(r)}
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+            <h3 id="t_${id}" class="font-semibold leading-snug">${cardTitle(r)}</h3>
+            <div class="flex flex-wrap gap-1">${getBadge(id,r)}</div>
+          </div>
+          <p class="text-sm text-muted mt-1 flex flex-wrap gap-x-1.5">${cardMeta(r)}</p>
+        </div>
       </div>
-      <div class="card-right">
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">${getBadge(r.id,r)}</div>
-        <button class="toggle-detail" onclick="togPanel('${r.id}')">${open?'▲ moins':'▼ détail'}</button>
+      ${declined&&!open?callout('error','alert','',"Carine n'est pas disponible. Reprenez la mission ou remettez-la à attribuer."):''}
+      ${cc&&!open?callout('info','message','Commentaire de Carine',esc(cc)):''}
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        ${actions}
+        <button class="btn btn-sm btn-ghost ms-auto" aria-expanded="${open}" aria-controls="p_${id}" onclick="togPanel('${id}')">
+          Détails ${ic('chevronDown',14,'transition-transform '+(open?'rotate-180':''))}
+        </button>
       </div>
+      <div id="p_${id}" class="${open?'':'hidden '}mt-4 pt-5 border-t border-base-300">${open?taskPanel(r):''}</div>
     </div>
-    ${cc&&!open?`<div class="comment-box" style="margin-top:.75rem"><div class="comment-author">Commentaire de Carine</div><div class="comment-text">${cc}</div></div>`:''}
-    ${declined&&!open?`<div style="font-size:.8125rem;color:var(--red);margin-top:.5rem;padding:7px 10px;background:var(--red-bg);border-radius:6px">⚠ Carine n'est pas disponible — réassignez cette mission.</div>`:''}
-    ${actions?`<div class="card-actions">${actions}</div>`:''}
-    <div class="tpanel${open?' open':''}">${taskPanel(r)}</div>
-  </div>`;
+  </article>`;
 }
 
-// ── deleted card ──
+// ── carte supprimée ──
 function deletedCard(r){
-  const sub=r.source==='airbnb'?`${r.nights} nuit${r.nights>1?'s':''} · Airbnb`:(r.platform||'Mission ponctuelle');
-  return`<div class="card is-deleted">
-    <div class="card-top">
-      <span class="card-dot d-ko"></span>
-      <div class="card-info">
-        <div class="card-title" style="text-decoration:line-through;opacity:.5">${getMissionTitle(r)}</div>
-        <div class="card-sub">${sub}</div>
-      </div>
-      <div class="card-right">
-        <span class="badge b-ko">Supprimée</span>
+  return`<article class="card bg-base-100 border border-dashed border-base-300 mb-3">
+    <div class="card-body p-4 sm:p-5 gap-0">
+      <div class="flex items-center gap-4">
+        ${dateTile(r,true)}
+        <div class="flex-1 min-w-0">
+          <h3 class="font-medium text-muted"><span class="sr-only">Mission supprimée : </span><s>${cardTitle(r)}</s></h3>
+          <p class="text-sm text-muted mt-1 flex flex-wrap gap-x-1.5">${cardMeta(r)}</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" onclick="restoreMission('${r.id}')">${ic('restore',14)}Restaurer</button>
       </div>
     </div>
-    <div class="card-actions"><button class="btn" onclick="restoreMission('${r.id}')">Restaurer</button></div>
-  </div>`;
+  </article>`;
 }
 
-// ── carine card ──
+// ── carte Carine ──
 function carineCard(r,showActions){
-  const lines=getLines(r.id),note=onotes[r.id],cc=ccomments[r.id];
-  const sub=r.source==='airbnb'?`Séjour ${r.nights} nuit${r.nights>1?'s':''} · Airbnb`:(r.platform||'Mission ponctuelle');
-  return`<div class="c-card">
-    <div class="c-title">${getMissionTitle(r)}</div>
-    <div class="c-sub">${sub}</div>
-    <div class="c-window"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Fenêtre : ${getWindowStr(r)}</div>
-    <div class="c-tasks">${lines.map(l=>`<div class="c-task"><span class="task-dot"></span>${l}</div>`).join('')}</div>
-    ${note?`<div class="note-owner">📝 Note du propriétaire : ${note}</div>`:''}
-    ${showActions?`
-      <div style="font-size:.75rem;color:var(--text3);margin:.875rem 0 .375rem;font-weight:500">Votre commentaire (optionnel)</div>
-      <textarea class="c-comment-area" id="cc_${r.id}" placeholder="Disponible à partir de 10h…">${cc||''}</textarea>
-      <div class="c-btns"><button class="btn btn-green" onclick="carineReply('${r.id}',true)">✓ Disponible</button><button class="btn btn-red" onclick="carineReply('${r.id}',false)">✗ Pas disponible</button></div>
-    `:`<div style="margin-top:.625rem"><span class="ok-tag">✓ Mission acceptée</span></div>${cc?`<div class="comment-box" style="margin-top:.75rem"><div class="comment-author">Votre commentaire</div><div class="comment-text">${cc}</div></div>`:''}`}
-  </div>`;
+  const lines=getLines(r.id),note=onotes[r.id],cc=ccomments[r.id],id=r.id;
+  return`<article class="card bg-base-100 border border-base-300 mb-3" aria-labelledby="t_${id}">
+    <div class="card-body p-4 sm:p-5 gap-0">
+      <div class="flex items-start gap-4">
+        ${dateTile(r)}
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+            <h3 id="t_${id}" class="font-semibold leading-snug">${cardTitle(r)}</h3>
+            ${showActions?'':`<span class="badge badge-sm badge-soft badge-success gap-1">${ic('check',12)}Acceptée</span>`}
+          </div>
+          <p class="text-sm text-muted mt-1 flex items-center gap-1.5">${ic('clock',14)}<span class="tabular">${getWindowStr(r)}</span></p>
+        </div>
+      </div>
+      <h4 class="text-sm font-semibold mt-5 mb-2">À faire</h4>
+      <ul class="grid gap-1.5 sm:grid-cols-2">
+        ${lines.map(l=>`<li class="flex items-start gap-2 text-sm">${ic('check',16,'text-success mt-0.5')}<span>${l}</span></li>`).join('')}
+      </ul>
+      ${note?callout('warning','note','Note du propriétaire',esc(note)):''}
+      ${showActions?`
+        <label for="cc_${id}" class="block text-sm font-semibold mt-5 mb-2">Votre commentaire <span class="font-normal text-muted">(facultatif)</span></label>
+        <textarea class="textarea w-full text-sm" id="cc_${id}" rows="2" placeholder="Ex. : disponible à partir de 10 h">${esc(cc||'')}</textarea>
+        <div class="grid grid-cols-2 gap-2 mt-4">
+          <button class="btn btn-primary" onclick="carineReply('${id}',true)">${ic('check',16)}Je suis disponible</button>
+          <button class="btn btn-outline" onclick="carineReply('${id}',false)">${ic('x',16)}Pas disponible</button>
+        </div>
+      `:(cc?callout('info','message','Votre commentaire',esc(cc)):'')}
+    </div>
+  </article>`;
 }
 
-// ── modal ──
+// ── modale ──
+let modalReturnFocus=null;
 function openModal(){
-  document.getElementById('modal-root').innerHTML=`<div class="modal-overlay" onclick="handleOverlay(event)">
-    <div class="modal" onclick="event.stopPropagation()">
-      <div class="modal-title">Nouvelle mission ad-hoc</div>
-      <div class="modal-sub">Réservation hors Airbnb ou ménage ponctuel</div>
-      <div class="field-group"><label class="field-label">Plateforme / description</label><input type="text" class="field-input" id="m-plat" placeholder="Booking.com, famille, ménage de saison…"></div>
-      <div class="field-row">
-        <div class="field-group"><label class="field-label">Date de check-out *</label><input type="date" class="field-input field-date" id="m-co" oninput="modalCheckConflicts()"></div>
-        <div class="field-group"><label class="field-label">Check-in suivant</label><input type="date" class="field-input field-date" id="m-ci" oninput="modalCheckConflicts()"></div>
+  modalReturnFocus=document.activeElement;
+  const field=(id,label,input,hint='')=>`<div class="flex flex-col gap-1.5"><label for="${id}" class="text-sm font-medium">${label}</label>${input}${hint}</div>`;
+  document.getElementById('modal-root').innerHTML=`<div class="modal modal-open modal-bottom sm:modal-middle" onkeydown="if(event.key==='Escape')closeModal()">
+    <div class="modal-box max-w-md" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-desc">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <h2 id="m-title" class="text-lg font-semibold">Nouvelle mission</h2>
+          <p id="m-desc" class="text-sm text-muted">Réservation hors Airbnb ou ménage ponctuel.</p>
+        </div>
+        <button class="btn btn-sm btn-ghost btn-square -mt-1 -me-2" onclick="closeModal()" aria-label="Fermer">${ic('x',18)}</button>
       </div>
-      <div class="field-group"><label class="field-label">Durée du séjour (nuits)</label><input type="number" class="field-input" id="m-nights" min="1" placeholder="ex : 2"></div>
-      <div id="m-conf"></div>
-      <div class="modal-actions">
-        <button class="btn" onclick="closeModal()">Annuler</button>
-        <button class="btn btn-purple" onclick="submitModal()">＋ Créer</button>
+      <div class="flex flex-col gap-4">
+        ${field('m-plat','Origine ou description','<input type="text" class="input w-full" id="m-plat" placeholder="Booking.com, famille, ménage de saison…">')}
+        <div class="grid grid-cols-2 gap-3">
+          ${field('m-co','Départ <span class="text-error" aria-hidden="true">*</span>','<input type="date" class="input w-full font-mono tabular" id="m-co" required aria-required="true" aria-describedby="m-co-err" oninput="this.classList.remove(\'input-error\');this.removeAttribute(\'aria-invalid\');document.getElementById(\'m-co-err\').classList.add(\'hidden\');modalCheckConflicts()">','<p id="m-co-err" class="hidden text-xs text-error">Indiquez la date de départ.</p>')}
+          ${field('m-ci','Arrivée suivante','<input type="date" class="input w-full font-mono tabular" id="m-ci" oninput="modalCheckConflicts()">')}
+        </div>
+        ${field('m-nights','Durée du séjour (nuits)','<input type="number" inputmode="numeric" class="input w-full tabular" id="m-nights" min="1" placeholder="Ex. : 2">')}
+      </div>
+      <div id="m-conf" aria-live="polite"></div>
+      <div class="modal-action">
+        <button class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+        <button class="btn btn-primary" onclick="submitModal()">Créer la mission</button>
       </div>
     </div>
+    <div class="modal-backdrop bg-neutral/40" onclick="closeModal()"></div>
   </div>`;
+  setTimeout(()=>document.getElementById('m-plat')?.focus(),30);
 }
-function closeModal(){document.getElementById('modal-root').innerHTML='';}
-function handleOverlay(e){if(e.target.classList.contains('modal-overlay'))closeModal();}
+function closeModal(){
+  document.getElementById('modal-root').innerHTML='';
+  if(modalReturnFocus&&document.contains(modalReturnFocus))modalReturnFocus.focus();
+}
 function modalCheckConflicts(){
   const coV=document.getElementById('m-co')?.value,ciV=document.getElementById('m-ci')?.value,box=document.getElementById('m-conf');
   if(!coV){box.innerHTML='';return;}
   const hits=detectConflicts(new Date(coV),ciV?new Date(ciV):null);
-  box.innerHTML=hits.length?`<div class="conflict-warn"><strong>⚠ Conflit avec ${hits.length} séjour${hits.length>1?'s':''} existant${hits.length>1?'s':''}</strong>${hits.map(h=>`<div>• ${getMissionTitle(h)}</div>`).join('')}<div style="margin-top:5px;opacity:.75;font-size:.75rem">Vous pouvez quand même créer la mission.</div></div>`:'';
+  box.innerHTML=hits.length?callout('warning','alert',`Chevauche ${hits.length} séjour${hits.length>1?'s':''} existant${hits.length>1?'s':''}`,
+    hits.map(h=>cardTitle(h)).join(' · ')+'<br><span class="text-muted">Vous pouvez tout de même créer la mission.</span>'):'';
 }
 async function submitModal(){
   const coV=document.getElementById('m-co')?.value;
-  if(!coV){document.getElementById('m-co').classList.add('error');return;}
+  if(!coV){
+    const el=document.getElementById('m-co');
+    el.classList.add('input-error');el.setAttribute('aria-invalid','true');
+    document.getElementById('m-co-err').classList.remove('hidden');el.focus();
+    return;
+  }
   const co=new Date(coV),ciV=document.getElementById('m-ci')?.value,ci=ciV?new Date(ciV):null;
   const nights=parseInt(document.getElementById('m-nights')?.value)||null;
   const plat=document.getElementById('m-plat')?.value.trim()||'Mission ponctuelle';
@@ -731,83 +722,151 @@ async function submitModal(){
   await save();closeModal();render();
 }
 
-// ── screens ──
+// ── écrans ──
+const SHELL=inner=>`<main class="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-24">${inner}</main>`;
+function brandMark(size=32){
+  return`<span class="inline-flex items-center justify-center rounded-field bg-neutral text-neutral-content" style="width:${size}px;height:${size}px">${ic('home',Math.round(size*.55))}</span>`;
+}
 function renderLogin(){
-  return`<div class="login-screen">
-    <div class="login-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-    <div class="login-title">Planning ménage</div>
-    <div class="login-sub">Choisissez votre espace</div>
-    <div class="profile-grid">
-      <div class="profile-card" onclick="setUser('owner')"><div class="p-avatar av-o">P</div><div class="p-name">Propriétaire</div><div class="p-role">Gestion & assignation</div></div>
-      <div class="profile-card" onclick="setUser('carine')"><div class="p-avatar av-c">C</div><div class="p-name">Carine</div><div class="p-role">Mes missions</div></div>
-    </div>
-  </div>`;
+  const profile=(u,letter,name,role,tone)=>`<li><button class="w-full flex items-center gap-4 p-4 text-start hover:bg-base-200 focus-visible:bg-base-200 transition-colors" onclick="setUser('${u}')">
+      <span class="flex items-center justify-center size-10 rounded-full shrink-0 ${tone} font-semibold" aria-hidden="true">${letter}</span>
+      <span class="flex-1 min-w-0"><span class="block font-medium">${name}</span><span class="block text-sm text-muted">${role}</span></span>
+      ${ic('chevronRight',18,'text-muted')}
+    </button></li>`;
+  return SHELL(`<div class="max-w-sm mx-auto mt-16 sm:mt-24">
+    ${brandMark(40)}
+    <h1 class="text-2xl font-semibold mt-6">Planning ménage</h1>
+    <p class="text-muted mt-1 mb-8">Qui se connecte ?</p>
+    <ul class="bg-base-100 border border-base-300 rounded-box overflow-hidden divide-y divide-base-300">
+      ${profile('owner','P','Propriétaire','Gérer et attribuer les ménages','bg-neutral text-neutral-content')}
+      ${profile('carine','C','Carine','Voir et accepter mes missions','bg-primary text-primary-content')}
+    </ul>
+  </div>`);
 }
-function renderPwdScreen(){
-  document.getElementById('app').innerHTML=`<div class="pwd-screen">
-    <div class="pwd-back" onclick="render()">← Retour</div>
-    <div class="pwd-card">
-      <div class="pwd-title">Espace propriétaire</div>
-      <div class="pwd-sub">Saisissez votre mot de passe</div>
-      <input class="pwd-input" id="pwd-input" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkPwd()">
-      <button class="pwd-btn" onclick="checkPwd()">Accéder</button>
-      <div class="pwd-err" id="pwd-err">Mot de passe incorrect</div>
-    </div>
-  </div>`;
-  setTimeout(()=>document.getElementById('pwd-input')?.focus(),50);
+let pwdRole='owner';
+function renderPwdScreen(role){
+  pwdRole=role;
+  const owner=role==='owner';
+  document.getElementById('app').innerHTML=SHELL(`<div class="max-w-sm mx-auto mt-16 sm:mt-24">
+    <button class="btn btn-sm btn-ghost -ms-3 mb-6" onclick="render()">${ic('chevronLeft',16)}Retour</button>
+    <h1 class="text-2xl font-semibold">${owner?'Espace propriétaire':'Espace Carine'}</h1>
+    <p class="text-muted mt-1 mb-6">Connectez-vous une fois : cet appareil s'en souviendra.</p>
+    <form class="flex flex-col gap-3" onsubmit="event.preventDefault();checkPwd()">
+      <label for="id-input" class="text-sm font-medium">${owner?'E-mail':'Numéro de téléphone'}</label>
+      ${owner
+        ?'<input class="input w-full" id="id-input" type="email" autocomplete="username" required>'
+        :'<input class="input w-full tabular" id="id-input" type="tel" inputmode="tel" autocomplete="username" placeholder="06 12 34 56 78" required>'}
+      <label for="pwd-input" class="text-sm font-medium mt-1">Mot de passe</label>
+      <input class="input w-full" id="pwd-input" type="password" autocomplete="current-password" required aria-describedby="pwd-err">
+      <p class="hidden text-sm text-error" id="pwd-err" role="alert"></p>
+      <button type="submit" id="pwd-btn" class="btn btn-primary w-full mt-1">Se connecter</button>
+    </form>
+  </div>`);
+  setTimeout(()=>document.getElementById('id-input')?.focus(),50);
 }
-function checkPwd(){
-  if(document.getElementById('pwd-input').value===OWNER_PWD){user='owner';sessionStorage.setItem('mu',user);render();}
-  else{document.getElementById('pwd-err').classList.add('show');document.getElementById('pwd-input').value='';}
+async function checkPwd(){
+  const idInp=document.getElementById('id-input'),inp=document.getElementById('pwd-input'),btn=document.getElementById('pwd-btn'),err=document.getElementById('pwd-err');
+  if(!idInp.value.trim()||!inp.value)return;
+  btn.disabled=true;btn.innerHTML='<span class="loading loading-spinner loading-sm" aria-hidden="true"></span>Connexion…';
+  try{
+    await signIn(idInp.value,inp.value);
+    user=roleFromSession();
+    if(!user){await signOut();throw new AuthError('rôle inconnu');}
+    render();
+    await afterLogin();
+  }catch(e){
+    if(document.getElementById('pwd-input')!==inp)return; // écran déjà quitté
+    err.textContent=!(e instanceof AuthError)?'Connexion impossible. Vérifiez votre réseau et réessayez.'
+      :/non membre|rôle/.test(e.message)?"Ce compte n'a pas accès au planning."
+      :'Identifiant ou mot de passe incorrect.';
+    err.classList.remove('hidden');inp.value='';inp.classList.add('input-error');inp.setAttribute('aria-invalid','true');inp.focus();
+    btn.disabled=false;btn.textContent='Se connecter';
+  }
 }
-function setUser(u){if(u==='owner'){renderPwdScreen();return;}user=u;sessionStorage.setItem('mu',user);render();}
-function logout(){user=null;sessionStorage.removeItem('mu');render();}
+function setUser(u){renderPwdScreen(u);}
+async function logout(){await signOut();user=null;render();}
+async function afterLogin(){
+  await load();
+  render();
+  await loadIcal();
+}
 
+let icalOpen=null; // null = auto (ouvert si non configuré)
 function renderOwner(){
   const all=allRes(),none=all.filter(r=>!assign[r.id]),mine=all.filter(r=>assign[r.id]?.who==='me'),car=all.filter(r=>assign[r.id]?.who==='carine');
   const pend=car.filter(r=>assign[r.id].status==='pending').length,conf=car.filter(r=>assign[r.id].status==='confirmed').length,decl=car.filter(r=>assign[r.id].status==='declined').length;
-  const alert=decl>0?`<div class="alert-banner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div class="alert-banner-text">${decl} mission${decl>1?'s':''} refusée${decl>1?'s':''} par Carine — action requise</div></div>`:'';
-  const icL=icMode==='demo'?'<span class="ical-status ical-demo">Mode démo</span>':icMode==='live'?`<span class="ical-status ical-ok">${icalRes.length} rés. Airbnb</span>`:'<span class="ical-status ical-loading">Chargement…</span>';
-  const icalSetup=`<div class="date-section" style="margin-bottom:1.25rem">
-    <div class="tg-label" style="margin-bottom:.5rem">Lien iCal Airbnb</div>
-    <div style="font-size:.8125rem;color:var(--text2);margin-bottom:.625rem">Copiez l'URL depuis Airbnb → Calendrier → Connecter des calendriers → Exporter le calendrier.</div>
-    <input type="url" class="field-input" id="ical-input" value="${icalUrl}" placeholder="https://www.airbnb.fr/calendar/ical/….ics?t=…" style="font-size:.8125rem;font-family:'DM Mono',monospace">
-    <div style="margin-top:.625rem"><button class="btn btn-blue" onclick="saveIcalUrl()">Enregistrer</button></div>
-  </div>`;
+  const del=deletedRes();
+  const icStatus=icMode==='live'?`<span class="badge badge-sm badge-soft badge-success">${icalRes.length} réservation${icalRes.length>1?'s':''}</span>`
+    :icMode==='loading'?`<span class="badge badge-sm badge-soft badge-info">Chargement…</span>`
+    :`<span class="badge badge-sm badge-soft badge-warning">${icalUrl?'Données de démonstration':'Non connecté'}</span>`;
+  const open=icalOpen===null?!icalUrl:icalOpen;
+  const stat=(label,val,tone='')=>`<div class="bg-base-100 px-4 py-3"><dt class="text-sm text-muted">${label}</dt><dd class="text-2xl font-semibold tabular mt-0.5 ${tone}">${val}</dd></div>`;
   return`
-    <div class="ical-bar"><span class="ical-dot ${icMode==='live'?'ical-dot-ok':'ical-dot-wait'}"></span><span class="ical-lbl">iCal · ${(!icalUrl||icMode==='demo')?'non configuré':(()=>{try{return new URL(icalUrl).pathname.split('/').pop();}catch{return 'non configuré';}})()}</span>${icL}<span id="sync-dot" class="sync-dot" title="Synchronisé"></span></div>
-    ${icalSetup}
-    ${alert}
-    <div class="stat-grid">
-      <div class="stat"><div class="stat-label">Non assignés</div><div class="stat-value${none.length?' alert':''}">${none.length}</div></div>
-      <div class="stat"><div class="stat-label">Mes missions</div><div class="stat-value">${mine.length}</div></div>
-      <div class="stat"><div class="stat-label">Carine — attente</div><div class="stat-value">${pend}</div></div>
-      <div class="stat"><div class="stat-label">Carine — confirmés</div><div class="stat-value">${conf}</div></div>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold">Ménages à venir</h1>
+        <p class="text-muted mt-1">${all.length} mission${all.length>1?'s':''} planifiée${all.length>1?'s':''}</p>
+      </div>
+      <button class="btn btn-primary" onclick="openModal()">${ic('plus',16)}Nouvelle mission</button>
     </div>
-    ${none.length?`<div class="sec-div">À assigner <span class="sec-count">${none.length}</span></div>${none.map(r=>ownerCard(r)).join('')}`:''}
-    <div class="sec-div">Mes missions <span class="sec-count">${mine.length}</span></div>
-    ${mine.length?mine.map(r=>ownerCard(r,{canSendCarine:true})).join(''):'<div class="empty">Aucune mission assignée</div>'}
-    <div class="sec-div">Chez Carine <span class="sec-count">${car.length}</span></div>
-    ${car.length?car.map(r=>ownerCard(r,{canUnassign:true})).join(''):'<div class="empty">Aucune mission confiée à Carine</div>'}
-    ${deletedRes().length?`<div class="sec-div">Supprimées <span class="sec-count">${deletedRes().length}</span></div>${deletedRes().map(r=>deletedCard(r)).join('')}`:''}
-    <button class="fab" onclick="openModal()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Mission ad-hoc</button>
+
+    ${decl>0?`<div role="alert" class="alert alert-error alert-soft mt-6">${ic('alert',18)}<span>${decl} mission${decl>1?'s':''} refusée${decl>1?'s':''} par Carine : réattribuez-${decl>1?'les':'la'}.</span></div>`:''}
+
+    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-base-300 border border-base-300 rounded-box overflow-hidden mt-6">
+      ${stat('À assigner',none.length,none.length?'text-warning':'')}
+      ${stat('Pour moi',mine.length)}
+      ${stat('Attente Carine',pend)}
+      ${stat('Confirmées',conf)}
+    </dl>
+
+    <details class="collapse collapse-arrow bg-base-100 border border-base-300 mt-3" ${open?'open':''} ontoggle="icalOpen=this.open">
+      <summary class="collapse-title text-sm font-medium flex items-center gap-2 pe-12">
+        ${ic('calendar',16,'text-muted')}<span>Calendrier Airbnb</span>${icStatus}
+        <span id="sync-dot" class="status status-success ms-auto" role="img" title="Synchronisé" aria-label="Synchronisé"></span>
+      </summary>
+      <div class="collapse-content text-sm">
+        <label for="ical-input" class="block font-medium mb-1">Lien d'export iCal</label>
+        <p id="ical-help" class="text-muted mb-2">Dans Airbnb : Calendrier → Connecter des calendriers → Exporter le calendrier.</p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" class="input w-full font-mono text-sm" id="ical-input" value="${esc(icalUrl)}" placeholder="https://www.airbnb.fr/calendar/ical/….ics" aria-describedby="ical-help">
+          <button class="btn btn-outline" onclick="saveIcalUrl()">Enregistrer</button>
+        </div>
+      </div>
+    </details>
+
+    ${none.length?`<section aria-labelledby="s-none">${sectionHead('s-none','À assigner',none.length)}${none.map(r=>ownerCard(r)).join('')}</section>`:''}
+    <section aria-labelledby="s-mine">${sectionHead('s-mine','Pour moi',mine.length)}${mine.length?mine.map(r=>ownerCard(r,{canSendCarine:true})).join(''):emptyMsg('Aucune mission prise en charge.')}</section>
+    <section aria-labelledby="s-car">${sectionHead('s-car','Confiées à Carine',car.length)}${car.length?car.map(r=>ownerCard(r,{canUnassign:true})).join(''):emptyMsg('Aucune mission confiée à Carine.')}</section>
+    ${del.length?`<section aria-labelledby="s-del">${sectionHead('s-del','Supprimées',del.length)}${del.map(r=>deletedCard(r)).join('')}</section>`:''}
   `;
 }
 
 function renderCarine(){
   const all=allRes(),pend=all.filter(r=>assign[r.id]?.who==='carine'&&assign[r.id].status==='pending'),conf=all.filter(r=>assign[r.id]?.who==='carine'&&assign[r.id].status==='confirmed');
   return`
-    ${pend.length?`<div class="sec-div">Demandes en attente <span class="sec-count">${pend.length}</span></div>${pend.map(r=>carineCard(r,true)).join('')}`:'<div class="empty" style="padding:1rem 0">Aucune demande en attente.</div>'}
-    <div class="sec-div">Missions confirmées <span class="sec-count">${conf.length}</span></div>
-    ${conf.length?conf.map(r=>carineCard(r,false)).join(''):'<div class="empty">Aucune mission confirmée</div>'}
+    <h1 class="text-2xl font-semibold">Bonjour Carine</h1>
+    <p class="text-muted mt-1">${pend.length?`${pend.length} demande${pend.length>1?'s':''} en attente de votre réponse.`:'Aucune demande en attente.'}</p>
+    ${pend.length?`<section aria-labelledby="s-pend">${sectionHead('s-pend','À confirmer',pend.length)}${pend.map(r=>carineCard(r,true)).join('')}</section>`:''}
+    <section aria-labelledby="s-conf">${sectionHead('s-conf','Missions acceptées',conf.length)}${conf.length?conf.map(r=>carineCard(r,false)).join(''):emptyMsg('Aucune mission acceptée pour le moment.')}</section>
   `;
 }
 
 function render(){
   const app=document.getElementById('app');
   if(!user){app.innerHTML=renderLogin();return;}
-  const tb=`<div class="topbar"><div class="topbar-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="topbar-title">${user==='owner'?'Propriétaire':'Bonjour Carine'}</div><button id="force-sync-btn" class="switch-btn" style="font-weight:600;border-color:var(--border2)" onclick="forceSync()">⬆ Sync</button><button class="switch-btn" onclick="logout()">Changer de profil</button></div>`;
-  app.innerHTML=tb+(user==='owner'?renderOwner():renderCarine());
+  const nav=`<header class="bg-base-100 border-b border-base-300">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-3">
+      ${brandMark(28)}
+      <span class="font-semibold">Planning ménage</span>
+      <span class="badge badge-sm badge-ghost hidden sm:inline-flex">${user==='owner'?'Propriétaire':'Carine'}</span>
+      <div class="ms-auto flex items-center gap-1">
+        <button id="force-sync-btn" class="btn btn-sm btn-ghost" onclick="forceSync()">${ic('refresh',15)}<span id="sync-label" class="hidden sm:inline" aria-live="polite">${SYNC_LABEL}</span><span class="sr-only sm:hidden">${SYNC_LABEL}</span></button>
+        <button class="btn btn-sm btn-ghost" onclick="logout()">${ic('logout',15)}<span class="hidden sm:inline">Changer de profil</span><span class="sr-only sm:hidden">Changer de profil</span></button>
+      </div>
+    </div>
+  </header>`;
+  app.innerHTML=nav+SHELL(user==='owner'?renderOwner():renderCarine());
+  updateSyncDot();
 }
 
 async function saveIcalUrl(){
@@ -840,11 +899,17 @@ async function loadIcal(){
 }
 
 (async()=>{
-  user=sessionStorage.getItem('mu')||null;
+  try{session=JSON.parse(localStorage.getItem(AUTH_KEY)||'null');}catch(_){session=null;}
+  if(session){
+    try{await freshToken();user=roleFromSession();}
+    catch(e){
+      // Hors ligne : on garde la session pour réessayer plus tard ; jeton refusé : on déconnecte
+      if(e instanceof AuthError)await signOut(); else user=roleFromSession();
+    }
+    if(!user)await signOut();
+  }
   render();
-  await load();
-  render();
-  await loadIcal();
+  if(user)await afterLogin();
 })();
 </script>
 </body>

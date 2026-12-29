@@ -1,0 +1,98 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@plugin "daisyui" {
+  themes: night --default;
+}
+
+/*
+  Thème "gite" — base froide inspirée de "winter", couleurs sémantiques
+  assombries pour respecter WCAG AA :
+  - texte (couleur sur blanc, sur fond "soft" 8 % et sur teinte /10) ≥ 4.5:1
+  - texte blanc sur fond plein ≥ 4.5:1
+  - bordures de champs ≥ 3:1 (voir surcharge plus bas)
+  Texte secondaire : utiliser text-muted (= base-content 70 %, ≥ 5.3:1).
+  Ne pas descendre sous 70 % d'opacité pour du texte.
+*/
+@plugin "daisyui/theme" {
+  name: "gite";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f6fa;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #1c2a3a;
+
+  --color-primary: #1f4fbf;
+  --color-primary-content: #ffffff;
+  --color-secondary: #3b3486;
+  --color-secondary-content: #ffffff;
+  --color-accent: #9b2c6f;
+  --color-accent-content: #ffffff;
+  --color-neutral: #15213a;
+  --color-neutral-content: #f1f5f9;
+
+  --color-info: #1a6496;
+  --color-info-content: #ffffff;
+  --color-success: #17704f;
+  --color-success-content: #ffffff;
+  --color-warning: #8a4b00;
+  --color-warning-content: #ffffff;
+  --color-error: #b3263a;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.375rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Ajustement de "night" : base-300 (bordures) plus claire que les cartes pour garder des contours visibles,
+   fond de page (base-200) un cran plus sombre que les cartes. Couleurs de texte d'origine : toutes ≥ 4.5:1. */
+@plugin "daisyui/theme" {
+  name: "night";
+  default: true;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-200: oklch(16.5% 0.034 265.754);
+  --color-base-300: oklch(30% 0.035 265.754);
+}
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+@utility text-muted {
+  color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+
+/* Bordures de champs : daisyUI utilise 20 % (≈1.5:1) — on passe à 55 % (≥3:1, WCAG 1.4.11) */
+.input:not([class*="input-error"]),
+.textarea,
+.select,
+.checkbox:not(:checked),
+.radio:not(:checked) {
+  --input-color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-size: 15px;
+    line-height: 1.55;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
